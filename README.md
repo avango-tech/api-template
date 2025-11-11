@@ -1,9 +1,9 @@
-# Address Service API (AWS SAM + TypeScript)
+# Pizza Menu API (AWS SAM + TypeScript)
 
 ## Overview
 
 Build a real-world, serverless API using **AWS SAM**, **TypeScript**, and implement **integration tests with mocked external services**.
-The service should return all **Local Government Areas (LGAs)** for a given **state code** in Nigeria. Additionally, enrich each LGA with dummy **geo-coordinates**, simulating a call to an external service (like Mapbox or OpenCage).
+The service should return all **pizzas** for a given **category**. Additionally, enrich each pizza with **nutritional information**, simulating a call to an external service (like a nutrition API or food database).
 
 ---
 
@@ -14,32 +14,32 @@ The service should return all **Local Government Areas (LGAs)** for a given **st
 Implement one endpoint:
 
 ```
-GET /lgas/{stateCode}
+GET /pizzas/{category}
 ```
 
-Where `stateCode` is a two-letter Nigerian state abbreviation (e.g., `LA` for Lagos, `FC` for Abuja FCT).
+Where `category` is a pizza category (e.g., `vegetarian`, `meat-lovers`, `seafood`, `classic`).
 
 **Response Example:**
 
 ```json
 {
-  "state": "Lagos",
-  "lgas": [
+  "category": "vegetarian",
+  "pizzas": [
     {
-      "name": "Ikeja",
-      "coordinates": { "lat": 6.6018, "lng": 3.3515 }
+      "name": "Margherita",
+      "nutrition": { "calories": 250, "protein": 12 }
     },
     {
-      "name": "Surulere",
-      "coordinates": { "lat": 6.5000, "lng": 3.3500 }
+      "name": "Veggie Supreme",
+      "nutrition": { "calories": 280, "protein": 14 }
     }
   ]
 }
 ```
 
 **Data Source**
-* Use a **hardcoded or local JSON file** with states and LGAs (you may use \~5 states for demo).
-* For each LGA, simulate enrichment with coordinates using a **call to an external geolocation API**.
+* Use a **hardcoded or local JSON file** with categories and pizzas (you may use ~5 categories for demo).
+* For each pizza, simulate enrichment with nutrition data using a **call to an external nutrition API**.
 
 ---
 
@@ -51,16 +51,16 @@ Where `stateCode` is a two-letter Nigerian state abbreviation (e.g., `LA` for La
 * Implement **integration tests** that run locally using `sam local start-api`.
 
 **Write tests that:**
-* Start the API locally and call the real `/lgas/{stateCode}` endpoint.
-* Mock external API calls (for coordinates) - Use **mocks** for all external API calls in your tests (e.g., with `nock`).
+* Start the API locally and call the real `/pizzas/{category}` endpoint.
+* Mock external API calls (for nutrition data) - Use **mocks** for all external API calls in your tests (e.g., with `nock`).
 * Validate:
 
   * Correct response structure.
-  * Proper handling of invalid state codes.
+  * Proper handling of invalid categories.
   * Error handling if enrichment fails.
 
 **Bonus Points**
 * Use environment variables for external API keys or base URLs.
 * Add logging middleware or simple input validation.
 * Handle timeouts and errors from external APIs gracefully.
-* Support caching (in-memory or simulated) for repeated state lookups.
+* Support caching (in-memory or simulated) for repeated category lookups.
