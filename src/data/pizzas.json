@@ -1,0 +1,78 @@
+{
+  "nutrition": [
+    {
+      "categories": "Vegetarian",
+      "pizzas": [
+        {
+          "name": "Margherita",
+          "nutrition": { "calories": 250, "protein": 12 }
+        },
+        {
+          "name": "Veggie Supreme",
+          "nutrition": { "calories": 200, "protein": 23 }
+        },
+        {
+          "name": "Spinach & Feta",
+          "nutrition": { "calories": 190, "protein": 12 }
+        }
+      ]
+    },
+    {
+      "categories": "Meat-lovers",
+      "pizzas": [
+        {
+          "name": "Pepperoni Feast",
+          "nutrition": { "calories": 13, "protein": 19 }
+        },
+        {
+          "name": "BBQ Chicken",
+          "nutrition": { "calories": 45, "protein": 89 }
+        },
+        {
+          "name": "Sausage Delight",
+          "nutrition": { "calories": 23, "protein": 90 }
+        }
+      ]
+    },
+    {
+      "categories": "Seafood",
+      "pizzas": [
+        {
+          "name": "Shrimp Scampi",
+          "nutrition": { "calories": 10, "protein": 23 }
+        },
+        {
+          "name": "Tuna Special",
+          "nutrition": { "calories": 78, "protein": 1000 }
+        }
+      ]
+    },
+    {
+      "categories": "Classic",
+      "pizzas": [
+        {
+          "name": "Four Cheese",
+          "nutrition": { "calories": 8, "protein": 234 }
+        },
+        { "name": "Hawaiian", "nutrition": { "calories": 90, "protein": 700 } },
+        {
+          "name": "Neapolitan",
+          "nutrition": { "calories": 57, "protein": 600 }
+        }
+      ]
+    },
+    {
+      "categories": "Vegan",
+      "pizzas": [
+        {
+          "name": "Vegan Margherita",
+          "nutrition": { "calories": 0, "protein": 345 }
+        },
+        {
+          "name": "Plant-Based Supreme",
+          "nutrition": { "calories": 23, "protein": 0 }
+        }
+      ]
+    }
+  ]
+}

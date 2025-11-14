@@ -1,0 +1,48 @@
+{
+  "name": "api-template",
+  "version": "1.0.0",
+  "description": "Build a real-world, serverless API using **AWS SAM**, **TypeScript**, and implement **integration tests with mocked external services**.\r The service should return all **pizzas** for a given **category**. Additionally, enrich each pizza with **nutritional information**, simulating a call to an external service (like a nutrition API or food database).",
+  "main": "dist",
+  "scripts": {
+    "build": "tsc",
+    "sam-build": "sam build",
+    "start:local": "sam local start-api --port 3000",
+    "test": "jest --runInBand",
+    "_old_test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emmanuel-avango/api-template.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/emmanuel-avango/api-template/issues"
+  },
+  "homepage": "https://github.com/emmanuel-avango/api-template#readme",
+  "dependencies": {
+    "@types/json-server": "^0.14.8",
+    "axios": "^1.13.2",
+    "execa": "^5.1.1",
+    "json-server": "^0.17.3",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.158",
+    "@types/axios": "^0.9.36",
+    "@types/express": "^5.0.5",
+    "@types/jest": "^30.0.0",
+    "@types/lodash": "^4.17.20",
+    "@types/nock": "^10.0.3",
+    "@types/node": "^24.10.1",
+    "@types/node-fetch": "^2.6.13",
+    "@types/supertest": "^6.0.3",
+    "jest": "^30.2.0",
+    "nock": "^14.0.10",
+    "supertest": "^7.1.4",
+    "ts-jest": "^29.4.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

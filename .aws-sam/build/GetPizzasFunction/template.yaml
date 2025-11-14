@@ -1,0 +1,22 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Globals:
+  Function:
+    Timeout: 10
+    Runtime: nodejs18.x
+Resources:
+  GetPizzasFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: dist/handlers/getPizzas.handler
+      CodeUri: .
+      Policies: AWSLambdaBasicExecutionRole
+      Events:
+        PizzasApi:
+          Type: Api
+          Properties:
+            Path: /nutrition
+            Method: get
+      Environment:
+        Variables:
+          PIZZA_API_BASE: "http://localhost:4000"
