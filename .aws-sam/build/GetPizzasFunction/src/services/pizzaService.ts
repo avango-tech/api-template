@@ -10,19 +10,23 @@ export async function getPizzaByCategory(category: string) {
     pizzasData.nutrition.map((i) => i.categories)
   );
 
-  const categoryData = pizzasData.nutrition.find((item) =>
-    item.categories.toLowerCase().includes(category.toLowerCase())
-  );
+  const categoryData = pizzasData.nutrition.find((item) => {
+    return (
+      item.categories.toString().toLowerCase() ===
+      category.toString().toLowerCase()
+    );
+  });
 
   console.log("This is the category", categoryData);
   if (!categoryData) {
     const e = new Error("Category not found");
     (e as any).status = 404;
+    e.message = `${category} is not a valid category`;
     throw e;
   }
 
   const pizzaList = categoryData.pizzas;
-  const cached = getCached(category);
+  const cached = getCached(category.toString().toLowerCase());
   if (cached) return cached;
 
   //const pizzaNames = categoryData.pizzas.map((p) => p.name);
@@ -30,12 +34,12 @@ export async function getPizzaByCategory(category: string) {
   const enriched = await Promise.all(
     pizzaList.map(async (pizza) => {
       try {
-        const nutrition = await getNutrition(pizza.name);
-        return { ...pizza };
+        console.log("This are the pizzas", { ...pizza });
+        const nutrition = await getNutrition(pizza.name, category);
+        return { ...pizza, nutrition };
       } catch (err: any) {
         console.log("Falling back to local JSON nutrition");
         let e = new Error("This is the fault");
-        throw e;
         return {
           ...pizza,
           nutrition: null,

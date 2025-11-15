@@ -6,6 +6,7 @@ const logger_1 = require("../utils/logger");
 const handler = async (event) => {
     const category = event.queryStringParameters?.category;
     (0, logger_1.log)("info", "Request", { path: event.path, category });
+    console.log("Received event:", JSON.stringify(event, null, 2));
     if (!category) {
         return {
             statusCode: 400,
@@ -23,7 +24,7 @@ const handler = async (event) => {
         const status = err.status || 500;
         (0, logger_1.log)("error", "Error fetching pizzas", { err: err.message || err });
         return {
-            statusCode: status,
+            statusCode: err.status || 500,
             body: JSON.stringify({ message: err.message || "Internal server error" }),
         };
     }

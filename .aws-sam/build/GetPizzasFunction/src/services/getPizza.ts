@@ -6,6 +6,7 @@ export const handler: APIGatewayProxyHandler = async (event) => {
   const category = event.queryStringParameters?.category;
   log("info", "Request", { path: event.path, category });
 
+  console.log("Received event:", JSON.stringify(event, null, 2));
   if (!category) {
     return {
       statusCode: 400,
@@ -24,10 +25,8 @@ export const handler: APIGatewayProxyHandler = async (event) => {
     log("error", "Error fetching pizzas", { err: err.message || err });
 
     return {
-      statusCode: status,
-      body: JSON.stringify({
-        message: err.message || "Internal server errrrror",
-      }),
+      statusCode: err.status || 500,
+      body: JSON.stringify({ message: err.message || "Internal server error" }),
     };
   }
 };

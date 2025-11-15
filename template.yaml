@@ -8,7 +8,7 @@ Resources:
   GetPizzasFunction:
     Type: AWS::Serverless::Function
     Properties:
-      Handler: dist/handlers/getPizzas.handler
+      Handler: dist/services/getPizza.handler
       CodeUri: .
       Policies: AWSLambdaBasicExecutionRole
       Events:
@@ -19,4 +19,4 @@ Resources:
             Method: get
       Environment:
         Variables:
-          PIZZA_API_BASE: "http://localhost:4000"
+          PIZZA_API_BASE: "http://host.docker.internal:4000"

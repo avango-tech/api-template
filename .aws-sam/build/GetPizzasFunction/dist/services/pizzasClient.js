@@ -7,14 +7,19 @@ exports.default = getNutrition;
 const axios_1 = __importDefault(require("axios"));
 const Base = process.env.PIZZA_API_BASE || "http://localhost:4000";
 const TIMEOUT_MS = Number(process.env.NUTRITION_TIMEOUT_MS);
-async function getNutrition(pizzaName) {
+async function getNutrition(pizzaName, category) {
     try {
         const url = `${Base}/nutrition`;
         const response = await axios_1.default.get(url, {
-            params: { category: pizzaName },
+            params: { category: category },
             timeout: TIMEOUT_MS,
         });
-        return response.data;
+        const categoryData = response.data;
+        const pizza = categoryData.pizzas.find((p) => p.name.toString().toLowerCase() === pizzaName.toString().toLowerCase());
+        if (!pizza) {
+            throw new Error(`Nutrition for pizza "${pizzaName}" not found`);
+        }
+        return pizza.nutrition;
     }
     catch (err) {
         if (err.message === "Lost signal") {
